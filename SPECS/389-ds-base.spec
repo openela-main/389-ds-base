@@ -47,7 +47,7 @@ ExcludeArch: i686
 Summary:          389 Directory Server (base)
 Name:             389-ds-base
 Version:          2.9.0
-Release:          5%{?dist}
+Release:          6%{?dist}
 License:          GPL-3.0-or-later WITH GPL-3.0-389-ds-base-exception AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR LGPL-2.1-or-later OR MIT) AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0) AND Unicode-3.0 AND (MIT OR Unlicense) AND Apache-2.0 AND MIT AND MPL-2.0 AND Zlib
 URL:              https://www.port389.org
 Conflicts:        selinux-policy-base < 3.9.8
@@ -326,6 +326,19 @@ Patch:            0037-Issue-7710-MemberOf-deferred-update-Use-condvar-inst.patc
 Patch:            0038-Issue-7698-Fix-silent-entry-loss-in-LMDB-bulk-import.patch
 Patch:            0039-Issue-7723-Range-search-returns-an-empty-result-when.patch
 Patch:            0040-Security-fix-for-CVE-2026-18453.patch
+Patch:            0041-Issue-7806-Preserve-dsEntryDN-case-on-modify-7807-79.patch
+Patch:            0042-Issue-7827-Preserve-dsEntryDN-case-from-DN-cache-782.patch
+Patch:            0043-Security-fix-for-CVE-2026-115422.patch
+Patch:            0044-Security-fix-for-CVE-2026-115422.patch
+Patch:            0045-Security-fix-for-CVE-2026-118472.patch
+Patch:            0046-Security-fix-for-CVE-2026-118469.patch
+Patch:            0047-Security-fix-for-CVE-2026-118474.patch
+Patch:            0048-Issue-NNNN-Only-load-plugins-from-cn-plugins-cn-conf.patch
+Patch:            0049-Security-fix-for-CVE-2026-119584.patch
+Patch:            0050-Issue-7921-Fix-StartTLS-plaintext-buffer-handling-79.patch
+Patch:            0051-Issue-7919-CVE-2026-86344-Fix-worker-pool-exhaustion.patch
+Patch:            0052-Issue-7919-Coordinate-PDU-writer-handoff-and-buffere.patch
+Patch:            0053-Issue-7339-Return-the-exact-DN-during-export-7955.patch
 
 %description
 389 Directory Server is an LDAPv3 compliant server.  The base package includes
@@ -775,6 +788,18 @@ exit 0
 %endif
 
 %changelog
+* Wed Nov 18 2026 Viktor Ashirov <vashirov@redhat.com> - 2.9.0-6
+- Resolves: RHEL-255664 - CVE-2026-86345 389-ds-base: 389-ds-base: StartTLS plaintext-buffer retention allows on-path attacker to forge an LDAP client's authentication result [rhel-9.9.z]
+- Resolves: RHEL-255665 - CVE-2026-86344 389-ds-base: 389-ds-base: unauthenticated worker-thread-pool exhaustion via completed-operation-then-incomplete-PDU connection requeue [rhel-9.9.z]
+- Resolves: RHEL-267289 - dsEntryDN is being updated when nsslapd-return-original-entrydn is set to off [rhel-9.9.z]
+- Resolves: RHEL-267323 - Differences on export ldif using online of off-line method on RHDS [rhel-9.9.z]
+- Resolves: RHEL-291709 - CVE-2026-115422 389-ds-base: 389-ds-base: VLV response metadata exposes protected LDAP attribute values [rhel-9.9.z]
+- Resolves: RHEL-294266 - CVE-2026-118474 389-ds-base: 389-ds-base: Simple Paged Results control estimate discloses access-controlled and out-of-scope entry counts [rhel-9.9.z]
+- Resolves: RHEL-294313 - CVE-2026-118469 389-ds-base: 389-ds-base: VLV byIndex request with negative beforeCount triggers integer underflow and oversized memory allocation [rhel-9.9.z]
+- Resolves: RHEL-294318 - CVE-2026-118472 389-ds-base: 389-ds-base: VLV byValue request with incompatible sort ordering rule triggers NULL pointer dereference [rhel-9.9.z]
+- Resolves: RHEL-296750 - 389-ds-base: plugin loader scans entire cn=config subtree while check_plugin_path only validates cn=plugins,cn=config [rhel-9.9.z]
+- Resolves: RHEL-296879 - CVE-2026-119584 389-ds-base: 389-ds-base: memory leaks in get_substring_filter() substring-filter parsing lead to unauthenticated remote denial of service [rhel-9.9.z]
+
 * Tue Sep 22 2026 Viktor Ashirov <vashirov@redhat.com> - 2.9.0-5
 - Resolves: RHEL-222324 - CVE-2026-18453 389-ds-base: 389-ds-base: pre-authentication NULL pointer dereference via paged results and USE_ONE_BACKEND control in op_shared_search [rhel-9.9]
 
