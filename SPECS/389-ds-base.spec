@@ -52,7 +52,7 @@ ExcludeArch: i686
 Summary:          389 Directory Server (base)
 Name:             389-ds-base
 Version:          1.4.3.39
-Release:          %{?relprefix}29%{?prerel}%{?dist}
+Release:          %{?relprefix}30%{?prerel}%{?dist}
 License:          GPL-3.0-or-later WITH GPL-3.0-389-ds-base-exception AND (0BSD OR Apache-2.0 OR MIT) AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR BSD-2-Clause OR MIT) AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR LGPL-2.1-or-later OR MIT) AND (Apache-2.0 OR MIT OR Zlib) AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0) AND Unicode-3.0 AND (MIT OR Unlicense) AND Apache-2.0 AND BSD-3-Clause AND MIT AND MPL-2.0
 URL:              https://www.port389.org
 Group:            System Environment/Daemons
@@ -418,6 +418,16 @@ Patch117:         0117-Issue-7558-During-online-import-the-IDL-should-be-cr.patc
 Patch118:         0118-Issue-7558-Total-init-sends-the-suffix-entry-twice-7.patch
 Patch119:         0119-Issue-7670-BDB-range-searches-intermittently-fail-wi.patch
 Patch120:         0120-Issue-7723-Range-search-returns-an-empty-result-when.patch
+Patch121:         0121-Security-fix-for-CVE-2026-115422.patch
+Patch122:         0122-Security-fix-for-CVE-2026-115422.patch
+Patch123:         0123-Security-fix-for-CVE-2026-118472.patch
+Patch124:         0124-Security-fix-for-CVE-2026-118469.patch
+Patch125:         0125-Security-fix-for-CVE-2026-119584.patch
+Patch126:         0126-Issue-7658-Heap-Buffer-Overflow-in-sasl_io_recv-via-.patch
+Patch127:         0127-Issue-7921-Fix-StartTLS-plaintext-buffer-handling-79.patch
+Patch128:         0128-Issue-7919-CVE-2026-86344-Fix-worker-pool-exhaustion.patch
+Patch129:         0129-Issue-7919-Coordinate-PDU-writer-handoff-and-buffere.patch
+Patch130:         0130-Issue-NNNN-Only-load-plugins-from-cn-plugins-cn-conf.patch
 
 #Patch100:         cargo.patch
 
@@ -1077,6 +1087,17 @@ exit 0
 %doc README.md
 
 %changelog
+* Thu Nov 12 2026 Anuar Beisembayev <abeisemb@redhat.com> - 1.4.3.39-30
+- Bump version to 1.4.3.39-30
+- Resolves: RHEL-247860 - CVE-2026-78701 389-ds:1.4/389-ds-base: 389-ds-base: CVE-2026-11610 incomplete fix may introduce a connection-stall DoS [rhel-8.10.z]
+- Resolves: RHEL-275029 - CVE-2026-86345 389-ds:1.4/389-ds-base: 389-ds-base: StartTLS plaintext-buffer retention allows on-path attacker to forge an LDAP client's authentication result [rhel-8.10.z]
+- Resolves: RHEL-275145 - CVE-2026-86344 389-ds:1.4/389-ds-base: 389-ds-base: unauthenticated worker-thread-pool exhaustion via completed-operation-then-incomplete-PDU connection requeue [rhel-8.10.z]
+- Resolves: RHEL-291690 - EMBARGOED CVE-2026-115422 389-ds:1.4/389-ds-base: 389-ds-base: VLV response metadata exposes protected LDAP attribute values [rhel-8.10.z]
+- Resolves: RHEL-294370 - EMBARGOED CVE-2026-118469 389-ds-base: 389-ds-base: VLV byIndex request with negative beforeCount triggers integer underflow and oversized memory allocation [rhel-8.10.z]
+- Resolves: RHEL-295373 - EMBARGOED CVE-2026-118472 389-ds-base: 389-ds-base: VLV byValue request with incompatible sort ordering rule triggers NULL pointer dereference [rhel-8.10.z]
+- Resolves: RHEL-296745 - 389-ds-base: plugin loader scans entire cn=config subtree while check_plugin_path only validates cn=plugins,cn=config [rhel-8.10.z]
+- Resolves: RHEL-296883 - EMBARGOED CVE-2026-119584 389-ds-base: 389-ds-base: memory leaks in get_substring_filter() substring-filter parsing lead to unauthenticated remote denial of service [rhel-8.10.z]
+
 * Tue Oct 13 2026 Anuar Beisembayev <abeisemb@redhat.com> - 1.4.3.39-29
 - Bump version to 1.4.3.39-29
 - Resolves: RHEL-216718 - ERR - idl_new_range_fetch - Failed to build range candidate list on entryusn index [rhel-8.10.z]
